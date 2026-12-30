@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Miley — Esto es para ti</title>
+  <meta name="description" content="Una sorpresa de cumpleaños para Miley, con fotos y una carta especial.">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Miley — Esto es para ti">
+  <meta property="og:description" content="Una sorpresa especial para Miley, hecha con cariño.">
+  <meta property="og:image" content="__ZAPIA_SITE_ORIGIN__/_z/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="__ZAPIA_SITE_ORIGIN__/_z/og.png">
+  <meta name="theme-color" content="#5a2d82">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Miley">
+  <link rel="manifest" href="__ZAPIA_SITE_URL__/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="__ZAPIA_SITE_URL__/apple-touch-icon.png">
+  <style>
+    :root { color-scheme: light; --purple:#6f3b97; --deep:#43205f; --pale:#f7efff; --pink:#e8c9ff; }
+    * { box-sizing:border-box; }
+    html,body { min-height:100%; margin:0; }
+    body { font-family:"Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif; color:var(--deep); background:radial-gradient(circle at 50% 35%,#fff 0,#fbf6ff 42%,#ead8f8 100%); overflow-x:hidden; }
+    .wrap { min-height:100svh; display:grid; place-items:center; padding:24px 18px 92px; position:relative; isolation:isolate; }
+    .card { width:min(100%,520px); min-height:390px; padding:38px 24px; border:2px solid #d9b8ef; border-radius:32px; background:linear-gradient(145deg,#fffefaed,#fff9ffed); box-shadow:0 18px 60px #4d267520,inset 0 0 0 5px #f4e8fb; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; z-index:2; backdrop-filter:blur(5px); }
+    .card::before,.card::after { content:"✦  ♡  ✦"; position:absolute; left:0; right:0; color:#b47bd4; font-size:18px; letter-spacing:12px; pointer-events:none; }
+    .card::before { top:12px; } .card::after { bottom:10px; }
+    .content { width:100%; }
+    .sparkle { font-size:32px; margin:0 0 12px; }
+    .music-toggle { position:fixed; z-index:5; top:12px; right:12px; min-width:0; min-height:44px; padding:10px 14px; font-size:14px; display:inline-flex; align-items:center; justify-content:center; }
+    .music-panel { position:fixed; z-index:8; top:66px; right:12px; width:min(94vw,420px); padding:14px; border:2px solid #d9b8ef; border-radius:20px; background:#fffaff; box-shadow:0 16px 46px #43205f45; }
+    .music-panel h2 { color:var(--deep); font-size:18px; margin:0 0 10px; text-align:center; }
+    .music-panel iframe { width:100%; aspect-ratio:16/9; height:auto; border:0; border-radius:12px; }
+    .music-close { display:block; margin:10px auto 0; min-height:44px; font-size:15px; }
+    .envelope-scene { display:grid; place-items:center; gap:20px; }
+    .envelope { width:min(80vw,310px); height:205px; position:relative; border:0; min-width:0; padding:0; border-radius:10px; background:transparent; box-shadow:none; cursor:pointer; perspective:900px; }
+    .envelope-base { position:absolute; inset:28px 0 0; border-radius:12px; background:linear-gradient(145deg,#d9b4e8,#b987d2); box-shadow:0 15px 30px #572d7330; overflow:hidden; }
+    .envelope-base::before,.envelope-base::after { content:""; position:absolute; bottom:0; width:0; height:0; border-style:solid; }
+    .envelope-base::before { left:0; border-width:0 0 145px 155px; border-color:transparent transparent #efdafa transparent; }
+    .envelope-base::after { right:0; border-width:0 155px 145px 0; border-color:transparent transparent #e5c8f3 transparent; }
+    .envelope-flap { position:absolute; z-index:2; top:28px; left:0; width:0; height:0; border-left:155px solid transparent; border-right:155px solid transparent; border-top:112px solid #c794df; transform-origin:top; transition:transform .75s ease; filter:drop-shadow(0 3px 3px #5b347522); }
+    .envelope-seal { position:absolute; z-index:3; left:50%; top:104px; transform:translateX(-50%); font-size:34px; transition:opacity .3s ease; }
+    .envelope-label { display:none; }
+    .envelope-cta { width:min(100%,360px); min-height:58px; white-space:normal; line-height:1.25; font-size:16px; padding:14px 20px; }
+    .envelope.open .envelope-flap { transform:rotateX(180deg); }
+    .envelope.open .envelope-seal { opacity:0; }
+    .envelope-hint { margin:0 auto !important; color:#774b90; }
+    h1 { color:var(--deep); font-size:clamp(2rem,9vw,3.2rem); line-height:1.08; margin:0 0 14px; letter-spacing:-.04em; }
+    p { font-size:18px; line-height:1.55; margin:0 auto 22px; max-width:34ch; }
+    .name { color:var(--purple); }
+    button { min-height:52px; min-width:160px; padding:13px 24px; border:0; border-radius:999px; color:white; font-size:18px; font-weight:700; background:linear-gradient(135deg,#8e54bb,#63318c); box-shadow:0 8px 20px #6f3b9740; cursor:pointer; touch-action:manipulation; }
+    button:focus-visible { outline:3px solid #bd8ce0; outline-offset:4px; }
+    button:active { transform:translateY(1px); }
+    .hidden { display:none !important; }
+    .letter-wrap { text-align:left; width:100%; padding:14px; border:1px solid #d8b8eb; border-radius:25px; background:linear-gradient(160deg,#fffdfd,#fbf5ff); box-shadow:inset 0 0 0 5px #f5eafa,0 8px 24px #6f3b9714; }
+    .letter-wrap h2 { text-align:center; color:var(--purple); font-size:clamp(1.6rem,7vw,2.2rem); margin:10px 0 18px; }
+    .photo-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:20px 0 24px; }
+    .photo-row.single { grid-template-columns:minmax(0,1fr); max-width:290px; margin-left:auto; margin-right:auto; }
+    .photo-frame { position:relative; margin:0; padding:8px; border-radius:21px; background:linear-gradient(135deg,#f1d4a9,#fff4d9 28%,#d9b4e8 65%,#f7d8e7); box-shadow:0 7px 18px #542e6c2b; }
+    .photo-frame::before { content:"✦"; position:absolute; z-index:1; top:2px; left:4px; color:white; font-size:18px; text-shadow:0 1px 4px #704887; }
+    .photo-frame img { display:block; width:100%; height:220px; object-fit:cover; border:3px solid #fffaf0; border-radius:15px; }
+    .photo-frame figcaption { text-align:center; color:#784c91; font-size:13px; padding:6px 2px 1px; }
+    .letter-text p { max-width:none; font-size:17px; margin:0 0 16px; }
+    .signature { text-align:center; font-weight:700; color:var(--purple); margin-top:22px !important; }
+    .heart { position:fixed; z-index:1; bottom:-50px; color:#8e54bb; pointer-events:none; animation:rise linear forwards; filter:drop-shadow(0 4px 7px #6f3b9733); }
+    @keyframes rise { from { transform:translate3d(0,0,0) rotate(0deg) scale(.8); opacity:0; } 12% { opacity:.95; } to { transform:translate3d(var(--drift),-115vh,0) rotate(var(--spin)) scale(1.25); opacity:0; } }
+    .noscript { position:relative; z-index:3; text-align:center; padding:12px; font-size:16px; }
+    @media (min-width:700px) { .wrap { padding-top:36px; } .card { min-height:440px; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; } }
+  </style>
+</head>
+<body>
+  <button class="music-toggle" id="music-toggle" type="button" aria-expanded="false">▶ Escuchar “Tiroteo” aquí</button>
+  <section class="music-panel hidden" id="music-panel" aria-label="Reproductor de Tiroteo">
+    <h2>🎵 Tiroteo (Remix)</h2>
+    <iframe id="youtube-player" title="Tiroteo (Remix), con Rauw Alejandro" src="about:blank" data-src="https://www.youtube-nocookie.com/embed/VEfkNHTjgs8?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    <button class="music-close" id="music-close" type="button">Cerrar reproductor</button>
+  </section>
+  <main class="wrap" data-zid="surprise-page">
+    <section class="card" aria-live="polite" data-zid="surprise-card">
+      <div class="content" id="step-zero" data-zid="envelope-step">
+        <div class="envelope-scene">
+          <h1>Una carta para <span class="name">Miley</span></h1>
+          <button class="envelope" id="open-envelope" type="button" aria-label="Abrir la carta para Miley">
+            <span class="envelope-base" aria-hidden="true"></span>
+            <span class="envelope-label" aria-hidden="true">Para Miley</span>
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="envelope-seal" aria-hidden="true">💜</span>
+          </button>
+          <button class="envelope-cta" id="continue-envelope" type="button">¿Quieres seguir? Aplasta aquí si me amas 😌</button>
+        </div>
+      </div>
+      <div class="content hidden" id="step-one" data-zid="welcome-step">
+        <div class="sparkle" aria-hidden="true">✦</div>
+        <h1>Una sorpresa para <span class="name">Miley</span></h1>
+        <p>Hay algo bonito esperándote.</p>
+        <button id="enter" type="button">Entra</button>
+      </div>
+      <div class="content hidden" id="step-two" data-zid="birthday-step">
+        <div class="sparkle" aria-hidden="true">💜</div>
+        <h1>Hoy es tu gran día</h1>
+        <p>Que esté lleno de alegría, cariño y momentos hermosos.</p>
+        <button id="for-you" type="button">Esto es para ti</button>
+      </div>
+      <div class="content hidden" id="step-three" data-zid="final-step">
+        <div class="sparkle" aria-hidden="true">💜 ✨ 💜</div>
+        <h1>Esto es para ti, Miley</h1>
+        <p>Con mucho cariño 💜</p>
+        <button id="open-letter" type="button">Leer mi carta</button>
+      </div>
+      <div class="content hidden" id="step-four" data-zid="letter-step">
+        <div class="letter-wrap">
+          <h2>Para Miley, con mucho cariño 💜</h2>
+          <article class="letter-text" data-zid="birthday-letter">
+            <p><strong>Feliz cumpleaños, Miley ❤️</strong></p>
+            <p>Bueno, primero que nada, feliz cumpleaños, mi niña bonita. Espero de todo corazón que hoy tengas un día demasiado hermoso, que sonrías muchísimo, que disfrutes cada momento y que estés rodeada de personas que te quieren. Hoy es un día muy especial porque es el día en que nació una personita que significa muchísimo para mí, y no podía dejar pasar esta fecha sin dedicarte unas palabras bonitas. Deseo que hoy seas muy feliz, que recibas muchos abrazos, regalos y todo ese cariño que tanto mereces.</p>
+            <p>A veces me pongo a recordar todos los momentos bonitos que vivimos, nuestras conversaciones, las veces que nos hacíamos reír y todas esas pequeñas cosas que terminaron convirtiéndose en recuerdos especiales para mí. Me acuerdo de lo bonito que era hablar contigo, de cómo podías alegrarme el día con un simple mensaje y de todas esas cosas tuyas que poco a poco hicieron que te quisiera tanto. Y aunque ahora las cosas sean un poquito diferentes, me alegra que todavía podamos hablar y seguir compartiendo momentos, porque de verdad eres alguien a quien le tengo muchísimo cariño.</p>
+            <div class="photo-row" data-zid="letter-photos-one"><figure class="photo-frame"><img src="https://share.zapia.com/67dq8def5sjsp23y7gcw0j" alt="Foto de Miley sonriendo" loading="lazy"><figcaption>Un recuerdo bonito 💜</figcaption></figure><figure class="photo-frame"><img src="https://share.zapia.com/49nhnkz79aoik8zfslvle7" alt="Retrato de Miley" loading="lazy"><figcaption>Siempre especial ✨</figcaption></figure></div>
+
+            <p>Quiero que sepas que eres una persona muy especial para mí y que siempre voy a desear lo mejor para ti. Espero que en este nuevo año de vida cumplas todos tus sueños, que nunca te falten motivos para sonreír y que siempre tengas fuerzas para seguir adelante. Mereces muchísimas cosas bonitas, mereces ser feliz, sentirte querida y tener personas que valoren cada una de las cosas lindas que tienes. Nunca dudes de lo valiosa que eres ni de todo lo que puedes llegar a conseguir.</p>
+            <p>Si pudiera pedir algo para ti en este día, pediría que la vida te regale mucha felicidad, salud, amor y momentos inolvidables. Que cada deseo que pidas se vaya cumpliendo poco a poco y que nunca pierdas esa manera tan bonita de ser. También quisiera que siempre tengas a alguien que te escuche cuando lo necesites, que te haga sonreír cuando estés triste y que te recuerde lo especial que eres, incluso en esos días en los que tú misma lo olvides.</p>
+            <div class="photo-row single" data-zid="letter-photo-two"><figure class="photo-frame"><img src="https://share.zapia.com/v4q8xuavxat3rxkurlgukp" alt="Miley de niña con sombrero" loading="lazy"><figcaption>Una sonrisa para guardar 💜</figcaption></figure></div>
+
+            <p>Y la verdad, me alegra muchísimo haberte conocido y haber tenido la oportunidad de compartir contigo una parte de mi vida. Gracias por los momentos bonitos, por las sonrisas, por las conversaciones y por todos esos recuerdos que siempre voy a guardar con cariño. Ojalá hoy pudiera darte un abrazo enorme y felicitarte personalmente, decirte lo mucho que te aprecio y verte sonreír en un día tan importante para ti. Pero espero que estas palabras te hagan sentir un poquito de todo ese cariño que te tengo.</p>
+            <div class="photo-row single" data-zid="letter-photo-three"><figure class="photo-frame"><img src="https://share.zapia.com/y4k9lpxaha7aqh4wghc6lg" alt="Miley haciendo un corazón con las manos" loading="lazy"><figcaption>Con todo mi cariño ❤️</figcaption></figure></div>
+
+            <p>Por último, quiero desearte un cumpleaños demasiado bonito, que disfrutes cada segundo y que este nuevo año venga cargado de cosas buenas. Nunca dejes de soñar, nunca dejes de sonreír y nunca olvides lo especial que eres. Espero que sigamos compartiendo momentos bonitos, hablando, riéndonos y guardando recuerdos que algún día podamos recordar con una sonrisa. Feliz cumpleaños, Miley, mi niña bonita. Te deseo toda la felicidad del mundo, hoy y siempre. ❤️</p>
+            <p class="signature">Con mucho cariño 💜</p>
+          </article>
+          <p style="text-align:center;margin-top:24px"><button id="again" type="button">Ver de nuevo</button></p>
+        </div>
+      </div>
+      <noscript><p class="noscript">Activa JavaScript en tu navegador para abrir la sorpresa.</p></noscript>
+    </section>
+  </main>
+  <script>
+    const zero = document.getElementById('step-zero');
+    const one = document.getElementById('step-one');
+    const two = document.getElementById('step-two');
+    const three = document.getElementById('step-three');
+    const four = document.getElementById('step-four');
+    let heartTimer;
+    function show(step) {
+      [zero,one,two,three,four].forEach(el => el.classList.add('hidden'));
+      step.classList.remove('hidden');
+    }
+    function makeHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.setAttribute('aria-hidden','true');
+      heart.textContent = Math.random() > .25 ? '♥' : '♡';
+      heart.style.left = (Math.random() * 96 + 2) + 'vw';
+      heart.style.fontSize = (18 + Math.random() * 28) + 'px';
+      heart.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+      heart.style.setProperty('--spin', (Math.random() * 80 - 40) + 'deg');
+      heart.style.animationDuration = (5 + Math.random() * 4) + 's';
+      document.body.appendChild(heart);
+      heart.addEventListener('animationend', () => heart.remove(), { once:true });
+    }
+    function openEnvelope() {
+      const envelope = document.getElementById('open-envelope');
+      if (envelope.classList.contains('open')) return;
+      envelope.classList.add('open');
+      document.getElementById('continue-envelope').disabled = true;
+      setTimeout(() => show(one), 850);
+    }
+    document.getElementById('open-envelope').addEventListener('click', openEnvelope);
+    document.getElementById('continue-envelope').addEventListener('click', openEnvelope);
+    const musicPanel = document.getElementById('music-panel');
+    const musicToggle = document.getElementById('music-toggle');
+    const youtubePlayer = document.getElementById('youtube-player');
+    function toggleSong() {
+      const opening = musicPanel.classList.contains('hidden');
+      musicPanel.classList.toggle('hidden');
+      musicToggle.setAttribute('aria-expanded', String(opening));
+      if (opening) youtubePlayer.src = youtubePlayer.dataset.src;
+      else youtubePlayer.src = 'about:blank';
+    }
+    musicToggle.addEventListener('click', toggleSong);
+    document.getElementById('music-close').addEventListener('click', toggleSong);
+    document.getElementById('enter').addEventListener('click', () => show(two));
+    document.getElementById('for-you').addEventListener('click', () => {
+      show(three);
+      if (!heartTimer) {
+        for (let i = 0; i < 16; i++) setTimeout(makeHeart, i * 150);
+        heartTimer = setInterval(makeHeart, 420);
+      }
+    });
+    document.getElementById('open-letter').addEventListener('click', () => show(four));
+    document.getElementById('again').addEventListener('click', () => {
+      clearInterval(heartTimer); heartTimer = null;
+      document.querySelectorAll('.heart').forEach(el => el.remove());
+      show(one);
+    });
+  </script>
+</body>
+</html>
