@@ -29,6 +29,17 @@
     .card::before,.card::after { content:"✦  ♡  ✦"; position:absolute; left:0; right:0; color:#b47bd4; font-size:18px; letter-spacing:12px; pointer-events:none; }
     .card::before { top:12px; } .card::after { bottom:10px; }
     .content { width:100%; }
+    .access-title { margin-bottom:12px; }
+    .access-hint { margin-bottom:12px; }
+    .heart-search { display:grid; grid-template-columns:repeat(4,54px); justify-content:center; gap:8px; margin:14px auto 18px; }
+    .heart-search button { min-width:48px; min-height:48px; width:54px; height:50px; padding:0; background:transparent; color:#8e54bb; box-shadow:none; font-size:34px; }
+    .heart-search button:hover { transform:scale(1.12); }
+    .heart-search button:focus-visible { outline:2px solid #bd8ce0; }
+    .found-code { min-height:28px; color:var(--purple); font-weight:800; font-size:22px; letter-spacing:8px; margin:0 auto 10px !important; }
+    .pin-row { display:flex; justify-content:center; align-items:center; gap:8px; flex-wrap:wrap; }
+    .pin-input { width:150px; min-height:50px; border:2px solid #d9b8ef; border-radius:15px; text-align:center; font:700 24px "Trebuchet MS",sans-serif; letter-spacing:8px; color:var(--deep); background:#fff; }
+    .pin-row button { min-width:110px; min-height:50px; font-size:16px; }
+    .access-status { min-height:26px; margin:12px auto 0 !important; color:#784c91; font-size:15px !important; }
     .sparkle { font-size:32px; margin:0 0 12px; }
     .song-player { width:100%; height:152px; border:0; border-radius:15px; display:block; margin:12px auto 22px; background:#f5eef9; }
     .song-note { text-align:center; color:#784c91; font-size:14px !important; margin:0 auto 18px !important; }
@@ -73,7 +84,28 @@
 
   <main class="wrap" data-zid="surprise-page">
     <section class="card" aria-live="polite" data-zid="surprise-card">
-      <div class="content" id="step-zero" data-zid="envelope-step">
+      <div class="content" id="step-access" data-zid="code-gate">
+        <div class="sparkle" aria-hidden="true">💜</div>
+        <h1 class="access-title">Una sorpresa para Miley</h1>
+        <p class="access-hint">Busca el código entre los corazones de la pantalla.</p>
+        <div class="heart-search" aria-label="Corazones para buscar el código">
+          <button type="button" class="search-heart" aria-label="Corazón 1">♥</button>
+          <button type="button" class="search-heart" aria-label="Corazón 2">♡</button>
+          <button type="button" class="search-heart" aria-label="Corazón 3">♥</button>
+          <button type="button" class="search-heart" aria-label="Corazón 4">♡</button>
+          <button type="button" class="search-heart" aria-label="Corazón 5">♡</button>
+          <button type="button" class="search-heart" aria-label="Corazón 6">♥</button>
+          <button type="button" class="search-heart" aria-label="Corazón 7">♡</button>
+          <button type="button" class="search-heart" aria-label="Corazón 8">♥</button>
+        </div>
+        <p class="found-code" id="found-code" aria-live="polite"></p>
+        <div class="pin-row">
+          <input class="pin-input" id="pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-label="Código de cuatro dígitos" placeholder="••••">
+          <button id="unlock" type="button">Acceder</button>
+        </div>
+        <p class="access-status" id="access-status" aria-live="polite">Escribe el código de 4 dígitos para continuar.</p>
+      </div>
+      <div class="content hidden" id="step-zero" data-zid="envelope-step">
         <div class="envelope-scene">
           <h1>Una carta para <span class="name">Miley</span></h1>
           <button class="envelope" id="open-envelope" type="button" aria-label="Abrir la carta para Miley">
@@ -133,6 +165,7 @@
     </section>
   </main>
   <script>
+    const access = document.getElementById('step-access');
     const zero = document.getElementById('step-zero');
     const one = document.getElementById('step-one');
     const two = document.getElementById('step-two');
@@ -140,7 +173,7 @@
     const four = document.getElementById('step-four');
     let heartTimer;
     function show(step) {
-      [zero,one,two,three,four].forEach(el => el.classList.add('hidden'));
+      [access,zero,one,two,three,four].forEach(el => el.classList.add('hidden'));
       step.classList.remove('hidden');
     }
     function makeHeart() {
@@ -156,6 +189,32 @@
       document.body.appendChild(heart);
       heart.addEventListener('animationend', () => heart.remove(), { once:true });
     }
+    const pinInput = document.getElementById('pin-input');
+    const accessStatus = document.getElementById('access-status');
+    document.querySelectorAll('.search-heart').forEach((heart, index) => {
+      heart.addEventListener('click', () => {
+        if (index === 6) {
+          document.getElementById('found-code').textContent = '3012';
+          accessStatus.textContent = '¡Encontraste el código! Escríbelo para abrir la sorpresa.';
+        } else {
+          accessStatus.textContent = 'Ese corazón no es. Sigue buscando 💜';
+        }
+      });
+    });
+    function checkPin() {
+      if (pinInput.value === '3012') {
+        accessStatus.textContent = 'Código correcto 💜';
+        show(zero);
+      } else {
+        accessStatus.textContent = 'Ese código no es correcto. Vuelve a buscar entre los corazones.';
+        pinInput.value = '';
+        pinInput.focus();
+      }
+    }
+    document.getElementById('unlock').addEventListener('click', checkPin);
+    pinInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') checkPin();
+    });
     function openEnvelope() {
       const envelope = document.getElementById('open-envelope');
       if (envelope.classList.contains('open')) return;
