@@ -191,13 +191,20 @@
     }
     const pinInput = document.getElementById('pin-input');
     const accessStatus = document.getElementById('access-status');
+    const heartSequence = [2, 0, 1, 2];
+    const heartPositions = [0, 2, 5, 7];
+    let heartStep = 0;
     document.querySelectorAll('.search-heart').forEach((heart, index) => {
       heart.addEventListener('click', () => {
-        if (index === 6) {
-          document.getElementById('found-code').textContent = '3012';
-          accessStatus.textContent = '¡Encontraste el código! Escríbelo para abrir la sorpresa.';
+        if (index === heartPositions[heartStep]) {
+          heart.textContent = String(heartSequence[heartStep]);
+          heart.style.color = '#43205f';
+          heart.disabled = true;
+          heartStep++;
+          document.getElementById('found-code').textContent = Array.from({length:4}, (_, i) => i < heartStep ? heartSequence[i] : '•').join(' ');
+          accessStatus.textContent = heartStep === 4 ? '¡Encontraste los cuatro dígitos! Escríbelos para abrir la sorpresa 💜' : '¡Bien! Busca el siguiente corazón del código.';
         } else {
-          accessStatus.textContent = 'Ese corazón no es. Sigue buscando 💜';
+          accessStatus.textContent = 'Ese corazón no es el siguiente. Sigue buscando 💜';
         }
       });
     });
